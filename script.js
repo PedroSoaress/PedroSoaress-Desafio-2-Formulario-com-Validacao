@@ -137,6 +137,54 @@ const validacoes = {
   telefone: validarTelefone,
 };
 
+// Máscaras: vão formatando o valor enquanto a pessoa digita
+
+function mascaraData(valor) {
+  const n = valor.replace(/\D/g, "").slice(0, 8);
+  if (n.length > 4) return `${n.slice(0, 2)}/${n.slice(2, 4)}/${n.slice(4)}`;
+  if (n.length > 2) return `${n.slice(0, 2)}/${n.slice(2)}`;
+  return n;
+}
+
+function mascaraCpf(valor) {
+  const n = valor.replace(/\D/g, "").slice(0, 11);
+  if (n.length > 9) return `${n.slice(0, 3)}.${n.slice(3, 6)}.${n.slice(6, 9)}-${n.slice(9)}`;
+  if (n.length > 6) return `${n.slice(0, 3)}.${n.slice(3, 6)}.${n.slice(6)}`;
+  if (n.length > 3) return `${n.slice(0, 3)}.${n.slice(3)}`;
+  return n;
+}
+
+function mascaraTelefone(valor) {
+  // Se tiver letra, deixa como está para a validação avisar
+  if (/[^\d()\s-]/.test(valor)) return valor;
+
+  const n = valor.replace(/\D/g, "").slice(0, 11);
+  if (n.length <= 2) return n.length ? `(${n}` : "";
+
+  const ddd = n.slice(0, 2);
+  const resto = n.slice(2);
+  const corte = n.length === 11 ? 5 : 4;
+
+  if (resto.length > corte) return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
+  return `(${ddd}) ${resto}`;
+}
+
+const mascaras = {
+  nascimento: mascaraData,
+  cpf: mascaraCpf,
+  telefone: mascaraTelefone,
+};
+
+Object.entries(mascaras).forEach(([id, mascara]) => {
+  const campo = document.querySelector(`#${id}`);
+
+  campo.addEventListener("input", (evento) => {
+    // Não reformata quando a pessoa está apagando, senão ela "trava" nos separadores
+    if (evento.inputType && evento.inputType.startsWith("delete")) return;
+    campo.value = mascara(campo.value);
+  });
+});
+
 function mostrarErro(campo, mensagem) {
   const erro = document.querySelector(`#${campo.id}-erro`);
   erro.textContent = mensagem;
