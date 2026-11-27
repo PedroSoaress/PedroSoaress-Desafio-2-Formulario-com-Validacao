@@ -263,3 +263,31 @@ img {
   outline: 2px solid var(--brand-azul);
   outline-offset: 2px;
 }
+
+/* Estado de erro */
+.campo__input.campo--erro,
+.campo__input.campo--erro:hover {
+  border-color: var(--semantic-error);
+}
+
+.campo__input.campo--erro:focus {
+  box-shadow: 0 0 0 3px #fde2e2;
+}
+
+.campo__erro {
+  font-size: 12px;
+  line-height: 150%;
+  color: var(--semantic-error);
+}
+
+.campo__erro:not(:empty) {
+  margin-top: 4px;
+}
+
+/* Mensagem de envio */
+.formulario__status {
+  margin-top: 16px;
+  font-size: 14px;
+  text-align: right;
+  color: var(--text-secondary);
+}
