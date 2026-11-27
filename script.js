@@ -111,7 +111,7 @@ function validarNascimento(valor) {
     return "Insira um ano a partir de 1900.";
   }
 
-  // Se a data não existe (ex.: 31/02), o Date "pula" para o mês seguinte
+  // Se a data não existe, o Date "pula" para o mês seguinte
   const data = new Date(ano, mes - 1, dia);
   const dataExiste =
     data.getFullYear() === ano && data.getMonth() === mes - 1 && data.getDate() === dia;
@@ -137,7 +137,7 @@ const validacoes = {
   telefone: validarTelefone,
 };
 
-// Máscaras: vão formatando o valor enquanto a pessoa digita
+// Máscaras para formatar o valor enquanto a pessoa digita
 
 function mascaraData(valor) {
   const n = valor.replace(/\D/g, "").slice(0, 8);
@@ -179,7 +179,7 @@ Object.entries(mascaras).forEach(([id, mascara]) => {
   const campo = document.querySelector(`#${id}`);
 
   campo.addEventListener("input", (evento) => {
-    // Não reformata quando a pessoa está apagando, senão ela "trava" nos separadores
+    // Não reformata quando a pessoa está apagando
     if (evento.inputType && evento.inputType.startsWith("delete")) return;
     campo.value = mascara(campo.value);
   });
