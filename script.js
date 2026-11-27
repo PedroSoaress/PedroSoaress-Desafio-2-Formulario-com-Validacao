@@ -46,9 +46,95 @@ function validarEmail(valor) {
   return "";
 }
 
+function cpfTemDigitosValidos(cpf) {
+  // CPFs com todos os números iguais passam na conta, mas não existem
+  if (/^(\d)\1{10}$/.test(cpf)) {
+    return false;
+  }
+
+  // Calcula os dois dígitos verificadores (posições 10 e 11)
+  for (let tamanho = 9; tamanho <= 10; tamanho++) {
+    let soma = 0;
+
+    for (let i = 0; i < tamanho; i++) {
+      soma += Number(cpf[i]) * (tamanho + 1 - i);
+    }
+
+    const digito = ((soma * 10) % 11) % 10;
+
+    if (digito !== Number(cpf[tamanho])) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function validarCpf(valor) {
+  if (valor === "") {
+    return "Informe seu CPF.";
+  }
+
+  if (/[^\d.\-\s]/.test(valor)) {
+    return "O CPF deve ter apenas números.";
+  }
+
+  const numeros = valor.replace(/\D/g, "");
+
+  if (numeros.length !== 11) {
+    return "O CPF precisa ter 11 números.";
+  }
+
+  if (!cpfTemDigitosValidos(numeros)) {
+    return "CPF inválido. Confira os números digitados.";
+  }
+
+  return "";
+}
+
+function validarNascimento(valor) {
+  if (valor === "") {
+    return "Informe sua data de nascimento.";
+  }
+
+  const partes = valor.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+
+  if (!partes) {
+    return "Use o formato dd/mm/aaaa. Exemplo: 06/05/2000";
+  }
+
+  const dia = Number(partes[1]);
+  const mes = Number(partes[2]);
+  const ano = Number(partes[3]);
+
+  if (ano < 1900) {
+    return "Insira um ano a partir de 1900.";
+  }
+
+  // Se a data não existe (ex.: 31/02), o Date "pula" para o mês seguinte
+  const data = new Date(ano, mes - 1, dia);
+  const dataExiste =
+    data.getFullYear() === ano && data.getMonth() === mes - 1 && data.getDate() === dia;
+
+  if (!dataExiste) {
+    return "Essa data não existe. Confira o dia e o mês.";
+  }
+
+  const hoje = new Date();
+  hoje.setHours(0, 0, 0, 0);
+
+  if (data > hoje) {
+    return "A data de nascimento não pode estar no futuro.";
+  }
+
+  return "";
+}
+
 const validacoes = {
-  telefone: validarTelefone,
+  nascimento: validarNascimento,
+  cpf: validarCpf,
   email: validarEmail,
+  telefone: validarTelefone,
 };
 
 function mostrarErro(campo, mensagem) {
