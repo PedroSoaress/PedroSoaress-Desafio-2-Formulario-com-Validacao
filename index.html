@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulário de inscrição | Programa Trilhas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="pagina">
+    <section class="conteudo">
+      <form class="formulario" id="form-inscricao" novalidate>
+        <header class="formulario__cabecalho">
+          <h1 class="formulario__titulo">Formulário de inscrição</h1>
+          <p class="formulario__descricao">Preencha os dados abaixo para fazer sua inscrição no Programa Trilhas.</p>
+        </header>
+
+        <fieldset class="formulario__grupo">
+          <legend class="formulario__subtitulo">Informações do participante</legend>
+
+          <div class="campo">
+            <label class="campo__label" for="nome">Nome completo</label>
+            <input class="campo__input" type="text" id="nome" name="nome" placeholder="Maria Silva" autocomplete="name">
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="nascimento">Data de nascimento</label>
+            <input class="campo__input" type="text" id="nascimento" name="nascimento" placeholder="dd/mm/aaaa" inputmode="numeric" maxlength="10" autocomplete="bday" aria-describedby="nascimento-erro">
+            <span class="campo__erro" id="nascimento-erro" aria-live="polite"></span>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="cpf">CPF</label>
+            <input class="campo__input" type="text" id="cpf" name="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" aria-describedby="cpf-erro">
+            <span class="campo__erro" id="cpf-erro" aria-live="polite"></span>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="sexo">Sexo</label>
+            <select class="campo__input campo__select" id="sexo" name="sexo">
+              <option value="" selected disabled>Selecione</option>
+              <option value="feminino">Feminino</option>
+              <option value="masculino">Masculino</option>
+              <option value="outro">Outro</option>
+              <option value="nao-informar">Prefiro não informar</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="email">E-mail</label>
+            <input class="campo__input" type="email" id="email" name="email" placeholder="nome@email.com" autocomplete="email" aria-describedby="email-erro">
+            <span class="campo__erro" id="email-erro" aria-live="polite"></span>
+          </div>
+
+          <div class="campo">
+            <label class="campo__label" for="telefone">Telefone</label>
+            <input class="campo__input" type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000" maxlength="20" autocomplete="tel" aria-describedby="telefone-erro">
+            <span class="campo__erro" id="telefone-erro" aria-live="polite"></span>
+          </div>
+        </fieldset>
+
+        <label class="termos">
+          <input class="termos__checkbox" type="checkbox" name="termos">
+          <span class="termos__texto">
+            Declaro que li e concordo com os <a href="#">Termos e Condições</a> e com a <a href="#">Política de Privacidade</a>.
+          </span>
+        </label>
+
+        <div class="formulario__acoes">
+          <button class="botao botao--secundario" type="reset">Cancelar</button>
+          <button class="botao botao--primario" type="submit">Fazer inscrição</button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="painel">
+      <img class="painel__ilustracao" src="assets/ilustracao.png" alt="Ilustração de um estudante sentado sobre livros usando um notebook">
+      <img class="painel__logo" src="assets/logo-trilhas-inova.png" alt="Trilhas | Inova Maranhão">
+    </aside>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
