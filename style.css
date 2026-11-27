@@ -1,0 +1,265 @@
+/* Cores e fontes do Style Guide do Figma */
+:root {
+  --brand-100: #f67841;
+  --brand-200: #f3541c;
+  --brand-300: #e43a12;
+  --brand-azul: #2135a6;
+
+  --text-primary: #292524;
+  --text-secondary: #57534e;
+  --text-tertiary: #8f8881;
+  --text-highlight: #e43a12;
+
+  --surface-primary: #ffffff;
+  --surface-secondary: #fee7d6;
+  --surface-disabled: #e7e5e4;
+
+  --stroke-default: #d3d1d1;
+  --stroke-highlight: #f3541c;
+
+  --semantic-error: #dc2626;
+
+  --fonte: "Poppins", Arial, sans-serif;
+  --raio: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--fonte);
+  color: var(--text-primary);
+  background-color: var(--surface-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Layout em duas colunas */
+.pagina {
+  display: grid;
+  grid-template-columns: 648fr 616fr;
+  min-height: 100vh;
+}
+
+.conteudo {
+  padding: 64px;
+}
+
+.formulario {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* Painel azul da direita */
+.painel {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 72px;
+  padding: 48px;
+  background-color: var(--brand-azul);
+}
+
+.painel__ilustracao {
+  width: 500px;
+}
+
+.painel__logo {
+  width: 213px;
+}
+
+/* Cabeçalho */
+.formulario__titulo {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 120%;
+  margin-bottom: 8px;
+}
+
+.formulario__descricao {
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--text-secondary);
+}
+
+.formulario__grupo {
+  border: none;
+  margin-top: 48px;
+}
+
+.formulario__subtitulo {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 120%;
+  margin-bottom: 24px;
+}
+
+/* Campos */
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 24px;
+}
+
+.campo__label {
+  font-size: 14px;
+  line-height: 150%;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.campo__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--text-primary);
+  background-color: var(--surface-primary);
+  border: 1px solid var(--stroke-default);
+  border-radius: var(--raio);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.campo__input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.campo__input:hover {
+  border-color: var(--text-tertiary);
+}
+
+.campo__input:focus {
+  border-color: var(--stroke-highlight);
+  box-shadow: 0 0 0 3px var(--surface-secondary);
+}
+
+/* Select com a setinha do Figma */
+.campo__select {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-right: 48px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M0 0h12L6 7z' fill='%2357534E'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+}
+
+.campo__select:invalid {
+  color: var(--text-tertiary);
+}
+
+.campo__select option {
+  color: var(--text-primary);
+}
+
+/* Checkbox dos termos */
+.termos {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 48px;
+  cursor: pointer;
+}
+
+.termos__checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border: 1.5px solid var(--text-tertiary);
+  border-radius: 4px;
+  background-color: var(--surface-primary);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.termos__checkbox:checked {
+  border-color: var(--brand-300);
+  background-color: var(--brand-300);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='10' viewBox='0 0 12 10'%3E%3Cpath d='M1 5l3.5 3.5L11 1' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+.termos__checkbox:focus-visible {
+  outline: 2px solid var(--stroke-highlight);
+  outline-offset: 2px;
+}
+
+.termos__texto {
+  font-size: 16px;
+  line-height: 150%;
+  color: var(--text-secondary);
+}
+
+.termos__texto a {
+  color: var(--text-highlight);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.termos__texto a:hover {
+  text-decoration: underline;
+}
+
+/* Botões */
+.formulario__acoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 64px;
+}
+
+.botao {
+  height: 48px;
+  padding: 0 24px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  border: 1px solid var(--brand-300);
+  border-radius: var(--raio);
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.botao--secundario {
+  color: var(--brand-300);
+  background-color: var(--surface-primary);
+}
+
+.botao--secundario:hover {
+  background-color: var(--surface-secondary);
+}
+
+.botao--primario {
+  color: var(--surface-primary);
+  background-color: var(--brand-300);
+}
+
+.botao--primario:hover {
+  background-color: var(--brand-200);
+  border-color: var(--brand-200);
+}
+
+.botao:focus-visible {
+  outline: 2px solid var(--brand-azul);
+  outline-offset: 2px;
+}
