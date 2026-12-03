@@ -1,14 +1,14 @@
 /* Cores e fontes do Style Guide do Figma */
 :root {
-  --brand-100: #f67841;
-  --brand-200: #f3541c;
-  --brand-300: #e43a12;
-  --brand-azul: #2135a6;
+  --brand-100: #ef4444;
+  --brand-200: #dc2626;
+  --brand-300: #b91c1c;
+  --brand-azul: oklab(60.829% -0.05607 -0.15982 / 0.973);
 
   --text-primary: #292524;
-  --text-secondary: #57534e;
+  --text-secondary: #4e5357;
   --text-tertiary: #8f8881;
-  --text-highlight: #e43a12;
+  --text-highlight: hsl(11, 72%, 51%);
 
   --surface-primary: #ffffff;
   --surface-secondary: #fee7d6;
